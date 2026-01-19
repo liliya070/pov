@@ -1,0 +1,75 @@
+{% extends "films/base.html" %}
+
+{% block content %}
+
+<form method="get" class="uk-grid-small" uk-grid>
+
+  <div class="uk-width-1-3@s"><input class="uk-input" name="title" placeholder="Название" value="{{ params.title }}"></div>
+
+  <div class="uk-width-1-3@s"><input class="uk-input" name="director" placeholder="Режиссер" value="{{ params.director }}"></div>
+
+  <div class="uk-width-1-3@s"><input class="uk-input" name="genre" placeholder="Жанр" value="{{ params.genre }}"></div>
+
+
+
+  <div class="uk-width-1-6@s"><input class="uk-input" type="number" name="year_from" placeholder="Год от" value="{{ params.year_from }}"></div>
+
+  <div class="uk-width-1-6@s"><input class="uk-input" type="number" name="year_to" placeholder="Год до" value="{{ params.year_to }}"></div>
+
+
+
+  <div class="uk-width-1-6@s"><input class="uk-input" type="number" step="0.1" name="rating_min" placeholder="Рейтинг мин" value="{{ params.rating_min }}"></div>
+
+  <div class="uk-width-1-6@s"><input class="uk-input" type="number" step="0.1" name="rating_max" placeholder="Рейтинг макс" value="{{ params.rating_max }}"></div>
+
+
+
+  <div class="uk-width-1-6@s"><input class="uk-input" type="number" name="duration_min" placeholder="Длительность мин" value="{{ params.duration_min }}"></div>
+
+  <div class="uk-width-1-6@s"><input class="uk-input" type="number" name="duration_max" placeholder="Длительность макс" value="{{ params.duration_max }}"></div>
+
+
+
+  <div class="uk-width-1-1"><button class="uk-button uk-button-primary" type="submit">Применить</button></div>
+
+</form>
+
+
+
+<hr>
+
+
+
+<div class="uk-grid-small uk-child-width-1-3@m" uk-grid>
+
+  {% for film in films %}
+
+    <div>
+
+      <div class="uk-card uk-card-default uk-card-hover uk-card-body">
+
+        <h3 class="uk-card-title">{{ film.title }}</h3>
+
+        <p><strong>Режиссер</strong> {{ film.director }}</p>
+
+        <p><strong>Жанр</strong> {{ film.genre }}</p>
+
+        <p><strong>Год</strong> {{ film.year }}</p>
+
+        <p><strong>Рейтинг</strong> {{ film.rating }}</p>
+
+        <p><strong>Длительность</strong> {{ film.duration }} мин</p>
+
+      </div>
+
+    </div>
+
+  {% empty %}
+
+    <p>Ничего не найдено.</p>
+
+  {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+<!doctype html>
+
+<html lang="ru">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <title>Фильмотека</title>
+
+  <!-- UIkit3 CDN -->
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3/dist/css/uikit.min.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/uikit@3/dist/js/uikit.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/uikit@3/dist/js/uikit-icons.min.js"></script>
+
+</head>
+
+<body>
+
+  <div class="uk-container uk-margin-top">
+
+    <nav class="uk-navbar-container" uk-navbar>
+
+      <div class="uk-navbar-left">
+
+        <a class="uk-navbar-item uk-logo" href="{% url 'films:index' %}">Фильмотека</a>
+
+      </div>
+
+      <div class="uk-navbar-right">
+
+        <ul class="uk-navbar-nav">
+
+          <li><a href="{% url 'films:advanced_search' %}">Продвинутый поиск</a></li>
+
+        </ul>
+
+      </div>
+
+    </nav>
+
+    {% block content %}{% endblock %}
+
+  </div>
+
+</body>
+
+</html>
